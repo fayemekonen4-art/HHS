@@ -1,0 +1,479 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Clothing item in the Kestrel & Loom catalog with per-size inventory counts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique product identifier.",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "description": "Stock Keeping Unit code.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Garment display title.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Apparel and footwear category.",
+          "enum": ["Denim", "Trousers", "Footwear", "Tops", "Outerwear"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Editorial garment description and fit notes.",
+          "minLength": 5,
+          "maxLength": 800
+        },
+        "material": {
+          "type": "string",
+          "description": "Fabric composition and origin.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "priceCents": {
+          "type": "integer",
+          "description": "Unit price in USD cents."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Relative or HTTPS product photography path.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "reorderThreshold": {
+          "type": "integer",
+          "description": "Low-stock alert threshold across total units."
+        },
+        "stockXS": {
+          "type": "integer",
+          "description": "Available units in size XS."
+        },
+        "stockS": {
+          "type": "integer",
+          "description": "Available units in size S."
+        },
+        "stockM": {
+          "type": "integer",
+          "description": "Available units in size M."
+        },
+        "stockL": {
+          "type": "integer",
+          "description": "Available units in size L."
+        },
+        "stockXL": {
+          "type": "integer",
+          "description": "Available units in size XL."
+        },
+        "totalStock": {
+          "type": "integer",
+          "description": "Aggregate stock across all sizes."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the product is active in the storefront."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "category",
+        "description",
+        "material",
+        "priceCents",
+        "imageUrl",
+        "reorderThreshold",
+        "stockXS",
+        "stockS",
+        "stockM",
+        "stockL",
+        "stockXL",
+        "totalStock",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Verified customer clothing order with payment reference and shipping details.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "paymentIntentId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128
+        },
+        "paymentMethodBrand": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "paymentLast4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "paymentGatewayMode": {
+          "type": "string",
+          "enum": ["stripe", "tikurpay", "sandbox"]
+        },
+        "subtotalCents": {
+          "type": "integer"
+        },
+        "shippingCents": {
+          "type": "integer"
+        },
+        "taxCents": {
+          "type": "integer"
+        },
+        "totalCents": {
+          "type": "integer"
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid", "preparing", "shipped", "delivered", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "paymentIntentId",
+        "paymentMethodBrand",
+        "paymentLast4",
+        "paymentGatewayMode",
+        "subtotalCents",
+        "shippingCents",
+        "taxCents",
+        "totalCents",
+        "itemCount",
+        "itemsSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual garment line item belonging to a parent order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL"]
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unitPriceCents": {
+          "type": "integer"
+        },
+        "lineTotalCents": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "productId",
+        "sku",
+        "productName",
+        "size",
+        "quantity",
+        "unitPriceCents",
+        "lineTotalCents",
+        "createdAt"
+      ]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Append-only stock movement audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "size": {
+          "type": "string",
+          "enum": ["XS", "S", "M", "L", "XL", "ALL"]
+        },
+        "delta": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string",
+          "enum": ["restock", "sale", "adjustment", "initial", "return"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "actorId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "productId",
+        "sku",
+        "productName",
+        "size",
+        "delta",
+        "reason",
+        "note",
+        "actorId",
+        "actorEmail",
+        "createdAt"
+      ]
+    },
+    "CustomerShippingProfile": {
+      "title": "CustomerShippingProfile",
+      "description": "Private customer shipping details isolated per user UID.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "shippingAddress",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingCountry",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized inventory and fulfillment administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Clothing catalog items with live per-size inventory quantities."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII and verified payment metadata."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items associated with a parent order."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Append-only stock ledger recording restocks, sales, and manual adjustments."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CustomerShippingProfile" },
+      "description": "Isolated private shipping details accessible only by the owning user."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized store administrator accounts."
+    }
+  }
+}

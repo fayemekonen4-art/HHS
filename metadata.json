@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel & Loom",
+  "description": "Contemporary minimalist apparel storefront with secure checkout and integrated real-time inventory management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
